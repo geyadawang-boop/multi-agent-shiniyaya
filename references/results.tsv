@@ -1,0 +1,2 @@
+timestamp	commit	skill	old_score	new_score	status	dimension	note	eval_mode	version
+2026-07-09T12:00	baseline	multi-agent-shiniyaya	-	64.8	baseline	-	7 Agent 自指审计基线评估	full_test	v1.0.1
