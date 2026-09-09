@@ -1,59 +1,40 @@
-# 15节中文DOCX报告模板 (DOCX Structure)
+# Optional Chinese DOCX Report
 
-> 版本: v1.0.0 | 骨架实现
-> 此文件定义了Phase 7生成的中文DOCX报告的结构。
+Generate a DOCX only when the user asks for one. The engineering program remains valid without a DOCX,
+and report generation must not block source verification.
 
-## 15节结构
+## Inputs
 
-### 第1节：执行摘要 (Executive Summary)
-- 总Agent数、总Bug数、TOP 3发现
-- 执行时长、批次统计
-- 一句话结论
+Use verified local Markdown/JSON evidence: goal, architecture map, task graph, findings, changes,
+checks, fixed hashes, limitations, and next actions. Do not scrape private conversation history or
+include credentials, tokens, cookies, raw private media, hidden reasoning, or unrelated absolute
+paths.
 
-### 第2节：项目概览
-- 项目名称、路径、源文件总数
-- 8层架构分布（表格+百分比）
+## Adaptive Structure
 
-### 第3节：环境与配置
-- 可用Skill总数
-- batch_size、CPU核心数
-- git状态、python-docx版本
+Include only sections supported by evidence:
 
-### 第4节：8组结果汇总表
-- 每组：Agent数、Bug数、链数、通过率
-- 颜色编码：绿色≥80%，黄色60-79%，红色<60%
+1. 执行摘要
+2. 范围、非目标与冻结边界
+3. 架构与依赖关系
+4. 任务与所有权
+5. Findings / changes
+6. Test and verification results
+7. Failed or superseded evidence
+8. Remaining risks and next actions
+9. Artifact index with hashes
 
-### 第5-12节：各组详细结果（8组×1节）
-- 每个Agent的输出摘要
-- 发现的关键Bug（含file:line）
-- 交叉利用链
+Do not force a fixed number of architecture groups, findings, chains, weeks, or charts.
 
-### 第13节：交叉利用链矩阵
-- N×N矩阵热力图（Skill A→Skill B依赖强度）
-- TOP 20链排名表（含5维评分详情）
+## Generation
 
-### 第14节：Bug统计
-- 严重度分布饼图（P0/P1/P2）
-- 架构层分布柱状图
-- Top 10高频Bug类型
+Use an already available document runtime or the workspace's bundled document dependencies. Do not
+install packages automatically. Write a new output filename and never overwrite a prior signed
+report. Keep diagrams and styles offline; do not load CDN scripts, upload content, or use remote
+tracking assets.
 
-### 第15节：执行路线图
-- 按优先级排序的修复计划（5周）
-- 每周目标+里程碑+依赖
+After generation, verify that the file exists, opens as a valid OOXML ZIP, contains the requested
+sections, and has no unexpected external relationships. Record its physical SHA-256 and cite the
+source evidence. If DOCX generation is unavailable, produce a local Markdown report and state that
+DOCX was not generated.
 
-## 生成命令
-
-```python
-python scripts/generate-report.py \
-  --bugs MULTI_AGENT_BUGS.md \
-  --chains MULTI_AGENT_CHAINS.md \
-  --groups GROUPS.md \
-  --output REPORT.docx
-```
-
-## 格式规范
-
-- 字体：微软雅黑 (标题14pt，正文11pt)
-- 表格：浅蓝标题行 (#E3F2FD)，边框1pt
-- 页码：页脚居中
-- 封面：标题+日期+版本号

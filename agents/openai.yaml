@@ -1,0 +1,4 @@
+interface:
+  display_name: "Multi-Agent Shiniyaya"
+  short_description: "编排架构优先、隔离写入且可验证的多 Agent 工程任务"
+  default_prompt: "Use $multi-agent-shiniyaya to plan and execute this explicit multi-agent engineering program with architecture-first evidence and isolated ownership."
