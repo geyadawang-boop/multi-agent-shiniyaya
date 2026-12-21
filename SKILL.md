@@ -18,6 +18,11 @@ Keep one controller responsible for scope, ownership, integration, evidence, and
 4. Select exactly one route from [execution-routes.md](references/execution-routes.md).
 5. If no route matches, leave this Skill and use the narrower neighboring workflow.
 
+Apply only the steps required by that route. For an artifact-only update, verify the active
+program and source evidence, update the requested artifact, then report. For a read-only audit,
+inspect and reproduce findings without editing the target. Run checks that generate files in
+an isolated copy or record why they were skipped. A routing match alone never permits dispatch.
+
 ## Non-Negotiable Rules
 
 - Read repository instructions, current state, architecture, tests, and user-owned changes before
@@ -56,14 +61,29 @@ smallest reproducer before editing.
 
 For explicit parallel work, define tasks with goals, owned and forbidden paths, dependencies,
 runtime allocations, acceptance commands, and completion records. Use the smallest useful fan-out;
-actual tool capacity overrides historical CPU formulas.
+actual tool capacity overrides historical CPU formulas. Keep tightly coupled steps together when
+rebuilding context or reconciling outputs would cost more than a serial pass. Respect explicit
+review requirements even when implementation stays serial.
+
+Before dispatch and on every return, apply the [readiness and recovery rules](references/batch-size-formula.md).
+For competing writers, retries or resumed work, use the [snapshot planner](references/snapshot.md)
+when Python is available. Reconcile its proposals with actual host state before dispatch.
+Reserve paths and runtime resources together. Give each assignment a task ID, attempt ID and
+input revision. Release dependents as soon as their inputs are integrated or verified immutable.
+An unrelated slow task need not hold up the next ready unit.
+
+If delegation is unavailable, continue permitted work serially under the controller. Identify
+any missing independent review and leave its gate open. Never count a self-check as a second
+review. If a worker times out, confirm it has stopped and inspect partial changes before
+reassigning its paths. Continue independent tasks while those paths remain reserved.
 
 Use [agent-prompt-template.md](references/agent-prompt-template.md) only for complex workers. Keep raw
 artifacts and expected checks in prompts; do not leak the intended review conclusion.
 
 ### 4. Execute And Integrate
 
-Run independent tasks in dependency order. Validate each unit before integration, then run the
+Run independent tasks in dependency order. Match each return to the current assignment and
+input revision. Set aside late or duplicate returns without crediting them. Validate each unit before integration, then run the
 narrowest affected checks. Stop on undeclared overlap, invalid task state, an unexplained critical
 failure, or a public contract change outside scope.
 
@@ -87,8 +107,9 @@ completed unit to the user-designated independent review task when one exists.
 ## Optional Route Resources
 
 - Plan/task graph: [plan-creation-template.md](references/plan-creation-template.md)
-- Capacity history: [batch-size-formula.md](references/batch-size-formula.md)
+- Dispatch, recovery and capacity: [batch-size-formula.md](references/batch-size-formula.md)
 - Chinese DOCX report: [docx-structure.md](references/docx-structure.md)
+- Snapshot planner: [plan_wave.py](scripts/plan_wave.py) · [input and recovery contract](references/snapshot.md)
 
 Load only the resource required by the selected route. Do not run installers, create Git history,
 write external trackers, persist credentials, or publish artifacts unless the user explicitly asks

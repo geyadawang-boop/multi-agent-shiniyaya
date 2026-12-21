@@ -50,8 +50,8 @@ an explicit safety/authority gate.
 - Do not send hidden reasoning or expected review answers. Send raw artifacts and observable checks.
 
 Use [agent-prompt-template.md](agent-prompt-template.md) for a complex worker prompt and
-[batch-size-formula.md](batch-size-formula.md) only as historical capacity guidance; actual tool slot
-limits override its formula.
+[batch-size-formula.md](batch-size-formula.md) for readiness, reservations and recovery. Actual
+tool capacity bounds dispatch. A zero slot count means no new workers.
 
 ## Integration And Verification
 
@@ -77,3 +77,4 @@ Load these only when requested by the route:
 
 - Planning: [plan-creation-template.md](plan-creation-template.md)
 - DOCX report: [docx-structure.md](docx-structure.md)
+- Dispatch and recovery decisions: [snapshot.md](snapshot.md)

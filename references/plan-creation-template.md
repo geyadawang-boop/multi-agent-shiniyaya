@@ -26,6 +26,8 @@ negative invariants, dynamic/unresolved edges, and the impact rows that justify 
 
 ```yaml
 id:
+attempt_id:
+input_revision:
 goal:
 mode: read-only | writer
 owns: []
@@ -63,6 +65,13 @@ writes.
 8. Do not require commits or external tracker entries unless the user requested them.
 9. Do not pause for routine approval after the user authorized execution. Pause only for a material
    decision, destructive/external effect, credentials, cost, or production authority.
+
+## Scheduling
+
+Bind the input revision to the actual inputs, including relevant uncommitted changes. A branch
+name alone cannot identify them. For retries, record the previous attempt, reason, evidence of
+release and stop condition. Use the [readiness gate](batch-size-formula.md) after each return.
+Keep the records in the controller's working context unless persistent artifacts are requested.
 
 ## Integration Order
 
