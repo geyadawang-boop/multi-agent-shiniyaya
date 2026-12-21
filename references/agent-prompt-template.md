@@ -7,6 +7,8 @@ worker the minimum context needed to finish one independently verifiable unit.
 
 ```text
 task_id:
+attempt_id:
+input_revision:
 mode: read-only | writer
 goal:
 architecture_slice:
@@ -55,6 +57,9 @@ Return this compact record; do not create extra project files unless the task ow
 
 ```text
 task_id:
+attempt_id:
+input_revision:
+result_evidence:
 status: completed | blocked
 mode:
 changed_files:
@@ -66,6 +71,17 @@ integration_notes:
 blocker:
 ```
 
-For a read-only task, `changed_files` must be empty. For a writer, every changed file must be in
+Echo the assigned identifiers. Point to a diff, check output or source location in
+`result_evidence`. Report a changed input or ambiguous ownership as blocked. Do not reassign
+the task. For a read-only task, `changed_files` must be empty. For a writer, every changed file must be in
 `owned_paths`. `completed` means the stated acceptance commands passed; inspection alone is not
 implementation evidence.
+
+## Context boundary
+
+Pass only the selected packet and its required contract excerpts. Resolve input pointers against
+the assigned revision. Include repository constraints and the smallest relevant dependency outputs.
+Exclude unrelated conversations, other attempts' conclusions, secrets and unrestricted tool grants.
+A worker missing a required fact requests the specific source or returns blocked. The controller
+checks that each pointer is readable and authorized before sharing. On retry, rebuild from current
+inputs and include the observed failure, without replaying prior transcripts or suggesting a verdict.

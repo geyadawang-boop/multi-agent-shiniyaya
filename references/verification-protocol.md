@@ -7,6 +7,10 @@ is a source of truth by itself.
 
 For each worker result:
 
+Match task, attempt and input revision against the active assignment. Accept at most one result
+per assignment. Preserve stale replies separately. A late success cannot clear a current failure.
+If the input changed, inspect its impact and refresh affected evidence before crediting progress.
+
 1. Verify changed paths are declared and read-only tasks changed nothing.
 2. Inspect the actual diff or fixed source bytes.
 3. Run syntax/type/lint checks that the repository already defines.
@@ -46,5 +50,6 @@ claimed capability.
 Progress equals completed acceptance gates, not elapsed time or worker message count. Report unit and
 overall percentages separately, use ETA ranges, and separate external prerequisites from local work.
 A handoff is complete only when it identifies current artifacts, superseded artifacts, protected
-state, exact next actions, and tests not run.
+state, exact next actions, and tests not run. For unfinished work include active attempt IDs,
+input revisions, reserved resources, unresolved effects and the next check that can unblock each.
 

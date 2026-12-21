@@ -1,3 +1,0 @@
-timestamp	commit	skill	old_score	new_score	status	dimension	note	eval_mode	version
-2026-07-09T12:00	baseline	multi-agent-shiniyaya	-	64.8	baseline	-	7 Agent 自指审计基线评估	full_test	v1.0.1
-2026-09-09T09:30	r32.43-candidate31-final	multi-agent-shiniyaya	64.8	100.0	accepted	static-routing-oracle	R32.43 blind-hardening closeout: 5 controller blind rounds (142 probes), 68 repaired classes across candidates 28-31; measured delta is the static routing oracle 441/441 (dev 422=291+/131-, test 19=8+/11-) plus frozen held-out 14/14; manifest SHA-256 AFC751AFD4F1991E8C182B629BA808E8FA47EF80B6EC6B49193C613A5F54260F; 5 documented known limitations; independent read-only review P0/P1/P2=0/0/0	static_oracle_heldout	r32.43
