@@ -89,11 +89,6 @@ completed unit to the user-designated independent review task when one exists.
 - Plan/task graph: [plan-creation-template.md](references/plan-creation-template.md)
 - Capacity history: [batch-size-formula.md](references/batch-size-formula.md)
 - Chinese DOCX report: [docx-structure.md](references/docx-structure.md)
-- Skill routing cases: [routing-evaluation-cases.jsonl](references/routing-evaluation-cases.jsonl)
-- Frozen held-out routing cases: [routing-held-out-cases.v1.jsonl](references/routing-held-out-cases.v1.jsonl)
-- Skill evaluation history: [results.tsv](references/results.tsv)
-- Contract validator: [validate_skill_contract.py](scripts/validate_skill_contract.py)
-- Validator tests: [test_validate_skill_contract.py](scripts/test_validate_skill_contract.py)
 
 Load only the resource required by the selected route. Do not run installers, create Git history,
 write external trackers, persist credentials, or publish artifacts unless the user explicitly asks

@@ -77,4 +77,3 @@ Load these only when requested by the route:
 
 - Planning: [plan-creation-template.md](plan-creation-template.md)
 - DOCX report: [docx-structure.md](docx-structure.md)
-- Skill evaluation history: [results.tsv](results.tsv)
